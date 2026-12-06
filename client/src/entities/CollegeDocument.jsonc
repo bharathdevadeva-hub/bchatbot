@@ -1,0 +1,40 @@
+{
+  "name": "CollegeDocument",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Academic",
+        "Exam",
+        "Placement",
+        "Notice",
+        "Handbook",
+        "Other"
+      ],
+      "default": "Other"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Indexed",
+        "Processing",
+        "Failed"
+      ],
+      "default": "Indexed"
+    },
+    "file_url": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "category"
+  ]
+}

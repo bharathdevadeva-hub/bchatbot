@@ -1,0 +1,31 @@
+{
+  "name": "AppNotification",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "exam",
+        "announcement",
+        "timetable",
+        "placement",
+        "document"
+      ],
+      "default": "announcement"
+    },
+    "description": {
+      "type": "string"
+    },
+    "read": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "title",
+    "type"
+  ]
+}

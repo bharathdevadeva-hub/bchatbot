@@ -1,0 +1,112 @@
+[
+  {
+    "id": "sample-mon-1",
+    "day": "Monday",
+    "subject": "Data Structures",
+    "faculty": "Sample Faculty A",
+    "room": "CSE-101",
+    "start_time": "09:00",
+    "end_time": "10:00",
+    "department": "CSE"
+  },
+  {
+    "id": "sample-mon-2",
+    "day": "Monday",
+    "subject": "Database Systems",
+    "faculty": "Sample Faculty B",
+    "room": "CSE-204",
+    "start_time": "11:00",
+    "end_time": "12:00",
+    "department": "CSE"
+  },
+  {
+    "id": "sample-tue-1",
+    "day": "Tuesday",
+    "subject": "Operating Systems",
+    "faculty": "Sample Faculty C",
+    "room": "CSE-102",
+    "start_time": "09:00",
+    "end_time": "10:00",
+    "department": "CSE"
+  },
+  {
+    "id": "sample-tue-2",
+    "day": "Tuesday",
+    "subject": "Discrete Mathematics",
+    "faculty": "Sample Faculty D",
+    "room": "A-105",
+    "start_time": "11:00",
+    "end_time": "12:00",
+    "department": "CSE"
+  },
+  {
+    "id": "sample-wed-1",
+    "day": "Wednesday",
+    "subject": "Computer Networks",
+    "faculty": "Sample Faculty A",
+    "room": "CSE-201",
+    "start_time": "09:00",
+    "end_time": "10:00",
+    "department": "CSE"
+  },
+  {
+    "id": "sample-wed-2",
+    "day": "Wednesday",
+    "subject": "Software Engineering",
+    "faculty": "Sample Faculty B",
+    "room": "CSE-202",
+    "start_time": "11:00",
+    "end_time": "12:00",
+    "department": "CSE"
+  },
+  {
+    "id": "sample-thu-1",
+    "day": "Thursday",
+    "subject": "Machine Learning",
+    "faculty": "Sample Faculty C",
+    "room": "CSE-301",
+    "start_time": "09:00",
+    "end_time": "10:00",
+    "department": "CSE"
+  },
+  {
+    "id": "sample-thu-2",
+    "day": "Thursday",
+    "subject": "Web Development",
+    "faculty": "Sample Faculty D",
+    "room": "Lab-1",
+    "start_time": "11:00",
+    "end_time": "12:00",
+    "department": "CSE"
+  },
+  {
+    "id": "sample-fri-1",
+    "day": "Friday",
+    "subject": "Algorithms",
+    "faculty": "Sample Faculty A",
+    "room": "CSE-103",
+    "start_time": "09:00",
+    "end_time": "10:00",
+    "department": "CSE"
+  },
+  {
+    "id": "sample-fri-2",
+    "day": "Friday",
+    "subject": "Computer Organization",
+    "faculty": "Sample Faculty B",
+    "room": "CSE-104",
+    "start_time": "11:00",
+    "end_time": "12:00",
+    "department": "CSE"
+  },
+  {
+    "id": "sample-sat-1",
+    "day": "Saturday",
+    "subject": "Programming Lab",
+    "faculty": "Sample Faculty C",
+    "room": "CSE-Lab-2",
+    "start_time": "10:00",
+    "end_time": "12:00",
+    "department": "CSE"
+  }
+]

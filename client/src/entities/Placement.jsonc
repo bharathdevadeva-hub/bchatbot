@@ -1,0 +1,43 @@
+{
+  "name": "Placement",
+  "type": "object",
+  "properties": {
+    "company": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "eligibility": {
+      "type": "string"
+    },
+    "min_cgpa": {
+      "type": "number"
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date"
+    },
+    "description": {
+      "type": "string"
+    },
+    "package": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Open",
+        "Closed",
+        "Upcoming"
+      ],
+      "default": "Open"
+    }
+  },
+  "required": [
+    "company",
+    "role",
+    "eligibility",
+    "deadline"
+  ]
+}

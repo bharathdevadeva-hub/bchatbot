@@ -1,0 +1,30 @@
+{
+  "name": "Department",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "hod": {
+      "type": "string"
+    },
+    "faculty_count": {
+      "type": "number"
+    },
+    "courses": {
+      "type": "number"
+    },
+    "description": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "hod",
+    "faculty_count",
+    "courses"
+  ]
+}

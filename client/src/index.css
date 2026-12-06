@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 225 13% 9%;
+  --foreground: 40 20% 94%;
+  --card: 225 12% 12%;
+  --card-foreground: 40 20% 94%;
+  --popover: 225 12% 12%;
+  --popover-foreground: 40 20% 94%;
+  --primary: 41 63% 56%;
+  --primary-foreground: 225 18% 10%;
+  --secondary: 225 10% 18%;
+  --secondary-foreground: 40 20% 94%;
+  --muted: 225 10% 17%;
+  --muted-foreground: 225 7% 68%;
+  --accent: 40 24% 20%;
+  --accent-foreground: 42 75% 75%;
+  --destructive: 0 62% 55%;
+  --border: 225 10% 23%;
+  --input: 225 10% 23%;
+  --ring: 41 63% 56%;
+  --sidebar-background: 225 14% 7%;
+  --sidebar-foreground: 40 16% 88%;
+  --sidebar-primary: 41 63% 56%;
+  --sidebar-primary-foreground: 225 18% 10%;
+  --sidebar-accent: 225 12% 15%;
+  --sidebar-accent-foreground: 40 20% 94%;
+  --sidebar-border: 225 10% 19%;
+  --sidebar-ring: 41 63% 56%;
+  --radius: 0.75rem;
+  --font-heading: 'Aptos Display', 'Segoe UI', sans-serif;
+  --font-body: 'Aptos', 'Segoe UI', sans-serif;
+  --font-display: 'Aptos Display', 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+  --text: #b8b5ae;
+  --text-h: #f4f1e9;
+  --bg: #15161b;
+  --code-bg: #23242a;
+  --legacy-border: #34353d;
+  --accent-bg: rgba(216, 173, 90, 0.14);
+  --accent-border: rgba(216, 173, 90, 0.45);
+  --social-bg: rgba(255, 255, 255, 0.04);
+  --shadow: rgba(0, 0, 0, 0.3) 0 10px 24px -8px;
+  color-scheme: dark;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+.light {
+  --background: 35 18% 96%;
+  --foreground: 225 15% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 225 15% 13%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 225 15% 13%;
+  --primary: 39 68% 43%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 36 20% 91%;
+  --secondary-foreground: 225 15% 13%;
+  --muted: 36 18% 92%;
+  --muted-foreground: 225 8% 42%;
+  --accent: 39 48% 90%;
+  --accent-foreground: 35 48% 25%;
+  --destructive: 0 72% 48%;
+  --border: 35 12% 84%;
+  --input: 35 12% 84%;
+  --ring: 39 68% 43%;
+  --sidebar-background: 35 16% 93%;
+  --sidebar-foreground: 225 15% 13%;
+  --sidebar-primary: 39 68% 43%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 39 38% 87%;
+  --sidebar-accent-foreground: 35 48% 25%;
+  --sidebar-border: 35 12% 84%;
+  --sidebar-ring: 39 68% 43%;
+  --text: #56534d;
+  --text-h: #211f1b;
+  --bg: #f4f1e9;
+  --code-bg: #ebe7dc;
+  --legacy-border: #ddd7c9;
+  --accent-bg: rgba(174, 126, 42, 0.12);
+  --accent-border: rgba(174, 126, 42, 0.45);
+  --social-bg: rgba(35, 31, 22, 0.04);
+  --shadow: rgba(28, 24, 16, 0.12) 0 10px 24px -8px;
+  color-scheme: light;
+}
+
+.gradient-ai {
+  background: linear-gradient(135deg, #a97627, #dfb95d);
+}
+
+.gradient-ai-text {
+  color: hsl(var(--primary));
+}
+
+:root {
+  --sans: 'Aptos', 'Segoe UI', sans-serif;
+  --heading: 'Aptos Display', 'Segoe UI', sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0;
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+body {
+  margin: 0;
+}
+
+@keyframes wave-hand {
+  0% { transform: rotate(0deg) translateY(0px); }
+  10% { transform: rotate(12deg) translateY(-1px); }
+  20% { transform: rotate(-8deg) translateY(1px); }
+  30% { transform: rotate(10deg) translateY(-1px); }
+  40% { transform: rotate(-6deg) translateY(1px); }
+  50% { transform: rotate(8deg) translateY(-1px); }
+  60% { transform: rotate(0deg) translateY(0px); }
+  100% { transform: rotate(0deg) translateY(0px); }
+}
+
+.wave-hand {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wave-hand 1.2s ease-in-out infinite;
+}
+
+#root {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
+
+body { min-width: 320px; background: hsl(var(--background)); }
+#root { width: 100%; max-width: none; min-height: 100svh; margin: 0; border: 0; display: block; text-align: left; }

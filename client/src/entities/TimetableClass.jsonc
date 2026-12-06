@@ -1,0 +1,44 @@
+{
+  "name": "TimetableClass",
+  "type": "object",
+  "properties": {
+    "day": {
+      "type": "string",
+      "enum": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ]
+    },
+    "subject": {
+      "type": "string"
+    },
+    "faculty": {
+      "type": "string"
+    },
+    "room": {
+      "type": "string"
+    },
+    "start_time": {
+      "type": "string"
+    },
+    "end_time": {
+      "type": "string"
+    },
+    "department": {
+      "type": "string",
+      "default": "CSE"
+    }
+  },
+  "required": [
+    "day",
+    "subject",
+    "faculty",
+    "room",
+    "start_time",
+    "end_time"
+  ]
+}

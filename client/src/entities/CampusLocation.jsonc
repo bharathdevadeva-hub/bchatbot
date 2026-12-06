@@ -1,0 +1,32 @@
+{
+  "name": "CampusLocation",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "hours": {
+      "type": "string"
+    },
+    "contact": {
+      "type": "string"
+    },
+    "services": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string",
+      "default": "MapPin"
+    }
+  },
+  "required": [
+    "name",
+    "location",
+    "hours",
+    "contact",
+    "services"
+  ]
+}

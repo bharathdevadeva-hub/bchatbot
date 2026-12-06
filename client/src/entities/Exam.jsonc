@@ -1,0 +1,39 @@
+{
+  "name": "Exam",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "time": {
+      "type": "string"
+    },
+    "room": {
+      "type": "string"
+    },
+    "department": {
+      "type": "string",
+      "default": "All"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Mid-term",
+        "End-semester",
+        "Practical",
+        "Quiz"
+      ],
+      "default": "End-semester"
+    }
+  },
+  "required": [
+    "subject",
+    "date",
+    "time",
+    "room"
+  ]
+}

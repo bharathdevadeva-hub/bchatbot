@@ -1,0 +1,49 @@
+{
+  "name": "Notice",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Academic",
+        "Exams",
+        "Placements",
+        "Events",
+        "General"
+      ],
+      "default": "General"
+    },
+    "description": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "default": "College Administration"
+    },
+    "publish_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "expiry_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "audience": {
+      "type": "string",
+      "enum": [
+        "Students",
+        "Faculty",
+        "Everyone"
+      ],
+      "default": "Everyone"
+    }
+  },
+  "required": [
+    "title",
+    "category",
+    "description"
+  ]
+}
