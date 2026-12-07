@@ -29,6 +29,8 @@ jobs:
         run: npm ci
       - name: Build frontend
         run: npm run build
+        env:
+          VITE_STATIC_ONLY: "true"
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Preserve SPA routes

@@ -21,6 +21,8 @@ import {
   Wallet,
 } from 'lucide-react';
 
+const STATIC_ONLY = import.meta.env.VITE_STATIC_ONLY === 'true';
+
 const pageStyle = {
   minHeight: '100vh',
   background: 'hsl(var(--background))',
@@ -99,6 +101,18 @@ function PlaceholderPage({ title, description, icon: Icon }) {
         <p style={{ ...mutedStyle, marginTop: 8 }}>The CampusAI shell is running. Add your data and workflows to this section next.</p>
       </div>
     </div>
+  );
+}
+
+function StaticOnlyPage() {
+  return (
+    <main style={{ ...pageStyle, display: 'grid', placeItems: 'center', textAlign: 'center' }}>
+      <div style={{ maxWidth: 540 }}>
+        <p style={{ ...mutedStyle, color: 'hsl(var(--primary))', fontWeight: 700, textTransform: 'uppercase', fontSize: 12 }}>CampusAI</p>
+        <h1 style={headingStyle}>Static preview</h1>
+        <p style={mutedStyle}>This GitHub Pages deployment does not include the CampusAI server. Sign-in and server-backed features are disabled here.</p>
+      </div>
+    </main>
   );
 }
 
@@ -310,6 +324,8 @@ function App() {
   const [checkingAuth, setCheckingAuth] = useState(true);
 
   useEffect(() => {
+    if (STATIC_ONLY) return;
+
     let active = true;
 
     async function checkSession() {
@@ -332,6 +348,8 @@ function App() {
     checkSession();
     return () => { active = false; };
   }, []);
+
+  if (STATIC_ONLY) return <StaticOnlyPage />;
 
   const handleLogout = async () => {
     await fetch('/api/logout', { method: 'POST', credentials: 'include' });

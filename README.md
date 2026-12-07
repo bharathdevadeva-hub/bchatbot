@@ -48,18 +48,11 @@ NVIDIA chat requests disable Nemotron's internal thinking mode and allow up to 2
 
 Document indexing and semantic search use NVIDIA NIM embeddings whenever `NVIDIA_API_KEY` is configured (`NVIDIA_EMBEDDING_MODEL` defaults to `nvidia/nemotron-3.5-embed-1b`). OpenRouter embeddings remain the fallback when no NVIDIA key is configured (`OPENROUTER_EMBEDDING_MODEL` defaults to `openai/text-embedding-3-small`). Documents record their embedding provider and model so searches use compatible vectors. Documents indexed before this metadata was added continue to use OpenRouter and require `OPENROUTER_API_KEY`. Never commit `.env` or paste API keys into chat. Restart the Express server after changing credentials. Files and vectors belong to the local Express/MongoDB path; they are separate from Base44's in-memory local entities.
 
-## Deploy With Public Login
+## GitHub Pages Static Deployment
 
-GitHub Pages only hosts the static frontend; it cannot run the Express API required by login, chat, and documents. This is why logging in at the GitHub Pages URL returns an invalid response.
+GitHub Pages only hosts static files and cannot run the Express API required by login, chat, and documents. The Pages workflow builds with `VITE_STATIC_ONLY=true`, so it skips API calls and displays a static-preview notice instead of offering a broken login form.
 
-To deploy the frontend and API together on Render:
-
-1. Create a Render Blueprint from this repository and use the root `render.yaml`.
-2. Provide `MONGODB_URI` and the Base44 `VITE_BASE44_*` values when prompted. `NVIDIA_API_KEY` is needed for AI chat but not for login. Keep credentials in Render's environment settings, not in the repository.
-3. Ensure the MongoDB deployment allows connections from the Render service.
-4. Open the Render service URL. The GitHub Pages URL remains static and will not provide login.
-
-The Render service serves the built frontend and API from the same origin, so the existing session cookie works without cross-site cookie settings. Uploaded files are stored on the service filesystem; configure persistent storage before relying on uploaded documents across redeploys.
+The Express backend remains available for local development through `npm run dev`. Full login and server-backed features require a separately hosted API.
 
 ## Frontend Only, Hosted Backend
 

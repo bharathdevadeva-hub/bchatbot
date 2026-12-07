@@ -800,15 +800,6 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
-if (process.env.NODE_ENV === 'production') {
-  const clientBuildDirectory = path.resolve(__dirname, '../client/dist');
-  app.use(express.static(clientBuildDirectory));
-  app.use((req, res, next) => {
-    if (req.method !== 'GET') return next();
-    return res.sendFile(path.join(clientBuildDirectory, 'index.html'));
-  });
-}
-
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => {
     app.listen(process.env.PORT, () => {
