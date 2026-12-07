@@ -149,7 +149,7 @@ function AuthPage({ mode, onAuthenticate }) {
         try {
           data = JSON.parse(rawText);
         } catch {
-          data = { message: 'Server returned an invalid response.' };
+          data = { message: 'The backend did not return a valid API response. Check that this app is deployed with its API server.' };
         }
       }
 
