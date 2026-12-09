@@ -55,7 +55,7 @@ GitHub Pages hosts the frontend only. The Express API must run separately for si
 1. Push these deployment changes to the repository. The Pages workflow will stop with a clear missing-variable error until the API is configured.
 2. Create a MongoDB database (for example, MongoDB Atlas), then create a Render Blueprint from the repository. Set the prompted `MONGODB_URI` and `CORS_ORIGIN` values. `CORS_ORIGIN` accepts comma-separated frontend origins; the GitHub Pages origin `https://bharathdevadeva-hub.github.io` is also allowed by the server. Render generates `JWT_SECRET`.
 3. Add `NVIDIA_API_KEY` or `OPENROUTER_API_KEY` in the Render service's environment settings to enable chat and document indexing.
-4. After the Render API is live, add a GitHub Actions repository variable named `VITE_API_BASE_URL` containing its base URL, such as `https://campusai-api.onrender.com`.
+4. After the Render API is live, add a GitHub Actions repository variable named `VITE_API_BASE_URL` containing its base URL, such as `https://bchatbot-api-bharathdevadeva.onrender.com`.
 5. Re-run the **Deploy CampusAI to GitHub Pages** workflow.
 
 The Pages build fails with a clear error if `VITE_API_BASE_URL` is missing. The API uses cross-origin session cookies; browsers that block third-party cookies may require using a custom domain for the frontend and API. Render's local filesystem is ephemeral, so uploaded original documents need persistent storage (such as a Render disk or object storage) before relying on document uploads in production.
