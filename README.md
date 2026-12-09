@@ -53,7 +53,7 @@ Document indexing and semantic search use NVIDIA NIM embeddings whenever `NVIDIA
 GitHub Pages hosts the frontend only. The Express API must run separately for sign-in, chat, and documents. This repository includes a Render service blueprint in `render.yaml` and the Pages workflow calls that API using `VITE_API_BASE_URL`.
 
 1. Push these deployment changes to the repository. The Pages workflow will stop with a clear missing-variable error until the API is configured.
-2. Create a MongoDB database (for example, MongoDB Atlas), then create a Render Blueprint from the repository. Set the prompted `MONGODB_URI` and `CORS_ORIGIN` values. Set `CORS_ORIGIN` to the exact Pages origin, such as `https://bharathdevadeva-hub.github.io` (no trailing slash). Render generates `JWT_SECRET`.
+2. Create a MongoDB database (for example, MongoDB Atlas), then create a Render Blueprint from the repository. Set the prompted `MONGODB_URI` and `CORS_ORIGIN` values. `CORS_ORIGIN` accepts comma-separated frontend origins; the GitHub Pages origin `https://bharathdevadeva-hub.github.io` is also allowed by the server. Render generates `JWT_SECRET`.
 3. Add `NVIDIA_API_KEY` or `OPENROUTER_API_KEY` in the Render service's environment settings to enable chat and document indexing.
 4. After the Render API is live, add a GitHub Actions repository variable named `VITE_API_BASE_URL` containing its base URL, such as `https://campusai-api.onrender.com`.
 5. Re-run the **Deploy CampusAI to GitHub Pages** workflow.

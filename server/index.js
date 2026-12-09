@@ -37,6 +37,7 @@ const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173')
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean);
+allowedOrigins.push('https://bharathdevadeva-hub.github.io');
 app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use(express.json());
 
