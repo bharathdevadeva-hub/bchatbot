@@ -33,7 +33,11 @@ import {
 import { renderDocxHtml } from './document-preview.js';
 
 const app = express();
-app.use(cors({ origin: "http://localhost:5173" }));
+const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use(express.json());
 
 const User = mongoose.model("User", new mongoose.Schema({
@@ -175,8 +179,10 @@ CampusAI Knowledge Base — National Institute of Technology, Example (NIT-Examp
 `;
 
 const setSessionCookie = (res, user) => {
-  const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
-  res.setHeader('Set-Cookie', `campusai_session=${sign(user)}; HttpOnly; Path=/; Max-Age=604800; SameSite=Lax${secure}`);
+  const isProduction = process.env.NODE_ENV === 'production';
+  const secure = isProduction ? '; Secure' : '';
+  const sameSite = isProduction ? 'None' : 'Lax';
+  res.setHeader('Set-Cookie', `campusai_session=${sign(user)}; HttpOnly; Path=/; Max-Age=604800; SameSite=${sameSite}${secure}`);
 };
 
 const requireAuth = async (req, res, next) => {

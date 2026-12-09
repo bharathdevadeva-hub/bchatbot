@@ -10,6 +10,7 @@ import Exams from './pages/Exams.jsx';
 import Notifications from './pages/Notifications.jsx';
 import Settings from './pages/Settings.jsx';
 import Timetable from './pages/Timetable.jsx';
+import { apiUrl } from './lib/api.js';
 import {
   BookOpen,
   ClipboardList,
@@ -149,7 +150,7 @@ function AuthPage({ mode, onAuthenticate }) {
             department: form.department.trim(),
           };
 
-      const response = await fetch(endpoint, {
+      const response = await fetch(apiUrl(endpoint), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
@@ -330,7 +331,7 @@ function App() {
 
     async function checkSession() {
       try {
-        const response = await fetch('/api/me', { credentials: 'include' });
+        const response = await fetch(apiUrl('/api/me'), { credentials: 'include' });
         if (!active) return;
         if (response.ok) {
           const data = await response.json();
@@ -352,7 +353,7 @@ function App() {
   if (STATIC_ONLY) return <StaticOnlyPage />;
 
   const handleLogout = async () => {
-    await fetch('/api/logout', { method: 'POST', credentials: 'include' });
+    await fetch(apiUrl('/api/logout'), { method: 'POST', credentials: 'include' });
     setUser(null);
   };
 

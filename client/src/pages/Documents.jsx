@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import PageHeader from "@/components/PageHeader";
 import { FileText, UploadCloud, Sparkles, Loader2, Trash2, FileCheck2, Search, ArrowUpRight, RefreshCw } from "lucide-react";
 import { toast } from "@/components/ui/use-toast";
+import { apiUrl } from "@/lib/api";
 
 export default function Documents() {
   const navigate = useNavigate();
@@ -23,7 +24,7 @@ export default function Documents() {
     setLoading(true);
     setLoadError("");
     try {
-      const response = await fetch("/api/documents", { credentials: "include" });
+      const response = await fetch(apiUrl("/api/documents"), { credentials: "include" });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.message || `Could not load documents (${response.status}).`);
       setDocs(data.documents || []);
@@ -43,7 +44,7 @@ export default function Documents() {
     try {
       const formData = new FormData();
       formData.append("file", file);
-      const response = await fetch("/api/documents", {
+      const response = await fetch(apiUrl("/api/documents"), {
         method: "POST",
         credentials: "include",
         body: formData,
@@ -73,7 +74,7 @@ export default function Documents() {
     setSearchError("");
     setResults([]);
     try {
-      const response = await fetch("/api/documents/search", {
+      const response = await fetch(apiUrl("/api/documents/search"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -91,7 +92,7 @@ export default function Documents() {
 
   const handleDelete = async (id) => {
     try {
-      const response = await fetch(`/api/documents/${encodeURIComponent(id)}`, {
+      const response = await fetch(apiUrl(`/api/documents/${encodeURIComponent(id)}`), {
         method: "DELETE",
         credentials: "include",
       });
@@ -108,7 +109,7 @@ export default function Documents() {
   const handleReindex = async (id) => {
     setReindexingId(id);
     try {
-      const response = await fetch(`/api/documents/${encodeURIComponent(id)}/reindex`, {
+      const response = await fetch(apiUrl(`/api/documents/${encodeURIComponent(id)}/reindex`), {
         method: "POST",
         credentials: "include",
       });

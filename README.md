@@ -48,11 +48,19 @@ NVIDIA chat requests disable Nemotron's internal thinking mode and allow up to 2
 
 Document indexing and semantic search use NVIDIA NIM embeddings whenever `NVIDIA_API_KEY` is configured (`NVIDIA_EMBEDDING_MODEL` defaults to `nvidia/nemotron-3.5-embed-1b`). OpenRouter embeddings remain the fallback when no NVIDIA key is configured (`OPENROUTER_EMBEDDING_MODEL` defaults to `openai/text-embedding-3-small`). Documents record their embedding provider and model so searches use compatible vectors. Documents indexed before this metadata was added continue to use OpenRouter and require `OPENROUTER_API_KEY`. Never commit `.env` or paste API keys into chat. Restart the Express server after changing credentials. Files and vectors belong to the local Express/MongoDB path; they are separate from Base44's in-memory local entities.
 
-## GitHub Pages Static Deployment
+## Deploy the App (GitHub Pages + Render)
 
-GitHub Pages only hosts static files and cannot run the Express API required by login, chat, and documents. The Pages workflow builds with `VITE_STATIC_ONLY=true`, so it skips API calls and displays a static-preview notice instead of offering a broken login form.
+GitHub Pages hosts the frontend only. The Express API must run separately for sign-in, chat, and documents. This repository includes a Render service blueprint in `render.yaml` and the Pages workflow calls that API using `VITE_API_BASE_URL`.
 
-The Express backend remains available for local development through `npm run dev`. Full login and server-backed features require a separately hosted API.
+1. Push these deployment changes to the repository. The Pages workflow will stop with a clear missing-variable error until the API is configured.
+2. Create a MongoDB database (for example, MongoDB Atlas), then create a Render Blueprint from the repository. Set the prompted `MONGODB_URI` and `CORS_ORIGIN` values. Set `CORS_ORIGIN` to the exact Pages origin, such as `https://bharathdevadeva-hub.github.io` (no trailing slash). Render generates `JWT_SECRET`.
+3. Add `NVIDIA_API_KEY` or `OPENROUTER_API_KEY` in the Render service's environment settings to enable chat and document indexing.
+4. After the Render API is live, add a GitHub Actions repository variable named `VITE_API_BASE_URL` containing its base URL, such as `https://campusai-api.onrender.com`.
+5. Re-run the **Deploy CampusAI to GitHub Pages** workflow.
+
+The Pages build fails with a clear error if `VITE_API_BASE_URL` is missing. The API uses cross-origin session cookies; browsers that block third-party cookies may require using a custom domain for the frontend and API. Render's local filesystem is ephemeral, so uploaded original documents need persistent storage (such as a Render disk or object storage) before relying on document uploads in production.
+
+For local development, the API and frontend continue to use `npm run dev`.
 
 ## Frontend Only, Hosted Backend
 

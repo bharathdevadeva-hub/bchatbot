@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { ShieldCheck, Copy, ThumbsUp, ThumbsDown, Share2, Bookmark, FileText, ChevronDown, ChevronUp } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { toast } from "@/components/ui/use-toast";
+import { apiUrl } from "@/lib/api";
 
 const CONFIDENCE_STYLES = {
   High: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
@@ -91,7 +92,7 @@ export default function AIAnswerCard({ answer, confidence = "High", sources = []
                     onClick={() => {
                       const detail = sourceDetails.find((source) => source.name === src);
                       if (detail?.file_url) {
-                        window.open(detail.file_url, "_blank", "noopener,noreferrer");
+                        window.open(apiUrl(detail.file_url), "_blank", "noopener,noreferrer");
                         return;
                       }
                       setSelectedSource({ name: src, excerpts: detail?.excerpts || [] });

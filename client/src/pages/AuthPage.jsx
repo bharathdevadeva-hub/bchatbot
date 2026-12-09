@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { apiUrl } from "@/lib/api";
 
 export default function AuthPage({ mode, onAuthenticate }) {
   const navigate = useNavigate();
@@ -13,11 +14,12 @@ export default function AuthPage({ mode, onAuthenticate }) {
       setError(null);
       
       // Call the login endpoint
-      const response = await fetch("/api/auth/login", {
+      const response = await fetch(apiUrl("/api/auth/login"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
+        credentials: "include",
         body: JSON.stringify({
           email: "test@test.com",
           password: "12345678",

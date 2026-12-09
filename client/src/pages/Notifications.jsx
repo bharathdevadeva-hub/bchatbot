@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import PageHeader from "@/components/PageHeader";
 import { CheckCheck, Trash2, Bell } from "lucide-react";
+import { apiUrl } from "@/lib/api";
 
 /**
  * @typedef {Object} Notification
@@ -26,7 +27,7 @@ export default function Notifications() {
 
   const fetchNotifications = async () => {
     try {
-      const response = await fetch(`/api/notifications`);
+      const response = await fetch(apiUrl(`/api/notifications`), { credentials: "include" });
       if (response.ok) {
         const data = await response.json();
         setNotifications(data);
@@ -42,7 +43,7 @@ export default function Notifications() {
 
   const fetchUnreadCount = async () => {
     try {
-      const response = await fetch(`/api/notifications/unread-count`);
+      const response = await fetch(apiUrl(`/api/notifications/unread-count`), { credentials: "include" });
       if (response.ok) {
         const data = await response.json();
         setUnreadCount(data.count);
@@ -55,8 +56,9 @@ export default function Notifications() {
 
   const markAsRead = async (/** @type {string} */ id) => {
     try {
-      const response = await fetch(`/api/notifications/${id}/read`, {
-        method: 'PATCH'
+      const response = await fetch(apiUrl(`/api/notifications/${id}/read`), {
+        method: 'PATCH',
+        credentials: "include",
       });
       if (response.ok) {
         const updatedNotification = /** @type {Notification} */ (await response.json());
@@ -72,8 +74,9 @@ export default function Notifications() {
 
   const markAllAsRead = async () => {
     try {
-      const response = await fetch(`/api/notifications/read-all`, {
-        method: 'PATCH'
+      const response = await fetch(apiUrl(`/api/notifications/read-all`), {
+        method: 'PATCH',
+        credentials: "include",
       });
       if (response.ok) {
         const updatedNotifications = await response.json();
@@ -89,8 +92,9 @@ export default function Notifications() {
 
   const deleteNotification = async (/** @type {string} */ id) => {
     try {
-      const response = await fetch(`/api/notifications/${id}`, {
-        method: 'DELETE'
+      const response = await fetch(apiUrl(`/api/notifications/${id}`), {
+        method: 'DELETE',
+        credentials: "include",
       });
       if (response.ok) {
         setNotifications((/** @type {Notification[]} */ prev) => prev.filter((n) => n.id !== id));
@@ -282,7 +286,7 @@ export default function Notifications() {
            <button
              onClick={() => {
                if (window.confirm('Are you sure you want to delete all notifications? This cannot be undone.')) {
-                 notifications.forEach(n => fetch(`/api/notifications/${n.id}`, { method: 'DELETE' }));
+                 notifications.forEach(n => fetch(apiUrl(`/api/notifications/${n.id}`), { method: 'DELETE', credentials: "include" }));
                }
              }}
            >

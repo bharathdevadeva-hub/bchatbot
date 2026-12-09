@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import AIAnswerCard from "@/components/AIAnswerCard";
 import TypingIndicator from "@/components/TypingIndicator";
+import { apiUrl } from "@/lib/api";
 import { Send, Mic, Globe, Volume2, Sparkles, TriangleAlert } from "lucide-react";
 
 const SUGGESTIONS = [
@@ -60,7 +61,7 @@ export default function AIChat() {
     setInput("");
     setLoading(true);
     try {
-      const response = await fetch("/api/ai/chat", {
+      const response = await fetch(apiUrl("/api/ai/chat"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
