@@ -33,12 +33,18 @@ import {
 import { renderDocxHtml } from './document-preview.js';
 
 const app = express();
-const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
-allowedOrigins.push('https://bharathdevadeva-hub.github.io');
-app.use(cors({ origin: allowedOrigins, credentials: true }));
+const normalizeOrigin = (origin) => origin.trim().replace(/\/+$/, '');
+const allowedOrigins = new Set([
+  'http://localhost:5173',
+  'https://bharathdevadeva-hub.github.io',
+  ...(process.env.CORS_ORIGIN || '').split(','),
+].map(normalizeOrigin).filter(Boolean));
+app.use(cors({
+  origin(origin, callback) {
+    callback(null, Boolean(origin) && allowedOrigins.has(normalizeOrigin(origin)));
+  },
+  credentials: true,
+}));
 app.use(express.json());
 
 const User = mongoose.model("User", new mongoose.Schema({

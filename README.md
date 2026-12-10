@@ -50,15 +50,14 @@ Document indexing and semantic search use NVIDIA NIM embeddings whenever `NVIDIA
 
 ## Deploy the App (GitHub Pages + Render)
 
-GitHub Pages hosts the frontend only. The Express API must run separately for sign-in, chat, and documents. This repository includes a Render service blueprint in `render.yaml` and the Pages workflow calls that API using `VITE_API_BASE_URL`.
+GitHub Pages hosts the frontend only. The Express API must run separately for sign-in, chat, and documents. This repository includes a Render service blueprint in `render.yaml`; production frontend builds automatically target that API.
 
-1. Push these deployment changes to the repository. The Pages workflow will stop with a clear missing-variable error until the API is configured.
-2. Create a MongoDB database (for example, MongoDB Atlas), then create a Render Blueprint from the repository. Set the prompted `MONGODB_URI` and `CORS_ORIGIN` values. `CORS_ORIGIN` accepts comma-separated frontend origins; the GitHub Pages origin `https://bharathdevadeva-hub.github.io` is also allowed by the server. Render generates `JWT_SECRET`.
+1. Push these deployment changes to the repository.
+2. Create a MongoDB database (for example, MongoDB Atlas), then create a Render Blueprint from the repository. Set the prompted `MONGODB_URI`. The Render Blueprint configures `CORS_ORIGIN` for GitHub Pages automatically; add other frontend origins there if needed. Render generates `JWT_SECRET`.
 3. Add `NVIDIA_API_KEY` or `OPENROUTER_API_KEY` in the Render service's environment settings to enable chat and document indexing.
-4. After the Render API is live, add a GitHub Actions repository variable named `VITE_API_BASE_URL` containing its base URL, such as `https://bchatbot-api-bharathdevadeva.onrender.com`.
-5. Re-run the **Deploy CampusAI to GitHub Pages** workflow.
+4. After the Render API is live, re-run the **Deploy CampusAI to GitHub Pages** workflow. The production frontend automatically uses `https://bchatbot-api-bharathdevadeva.onrender.com`; local development continues to use the Vite `/api` proxy.
 
-The Pages build fails with a clear error if `VITE_API_BASE_URL` is missing. The API uses cross-origin session cookies; browsers that block third-party cookies may require using a custom domain for the frontend and API. Render's local filesystem is ephemeral, so uploaded original documents need persistent storage (such as a Render disk or object storage) before relying on document uploads in production.
+The API requires a valid `MONGODB_URI` before it can start. The API uses cross-origin session cookies; browsers that block third-party cookies may require using a custom domain for the frontend and API. Render's local filesystem is ephemeral, so uploaded original documents need persistent storage (such as a Render disk or object storage) before relying on document uploads in production.
 
 For local development, the API and frontend continue to use `npm run dev`.
 

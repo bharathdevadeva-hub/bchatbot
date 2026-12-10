@@ -14,7 +14,7 @@ services:
       - key: MONGODB_URI
         sync: false
       - key: CORS_ORIGIN
-        sync: false
+        value: https://bharathdevadeva-hub.github.io
       - key: NVIDIA_API_KEY
         sync: false
       - key: OPENROUTER_API_KEY
