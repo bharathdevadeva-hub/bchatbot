@@ -8,6 +8,17 @@ export function isCurrentTimeQuestion(question) {
   return /^(?:please\s+)?(?:what\s+time\s+is\s+it(?:\s+now)?|what(?:'s| is)\s+(?:the\s+)?(?:current\s+)?time(?:\s+now)?|(?:the\s+)?current\s+time|time\s+(?:right\s+)?now|tell\s+me\s+(?:the\s+)?(?:current\s+)?time(?:\s+now)?|can\s+you\s+tell\s+me\s+(?:the\s+)?(?:current\s+)?time(?:\s+now)?)(?:\s+please)?$/i.test(normalizedQuestion);
 }
 
+export function getCasualGreetingAnswer(question, language) {
+  const normalizedQuestion = question.trim().replace(/[.!?,]+$/, '').replace(/\s+/g, ' ').toLowerCase();
+  if (!/^(?:hi+|hlo|hello|hey+|good morning|good afternoon|good evening|namaste)$/.test(normalizedQuestion)) {
+    return null;
+  }
+
+  if (language === 'Telugu') return 'నమస్కారం! మీ కళాశాల గురించి ఎలా సహాయం చేయగలను?';
+  if (language === 'Hindi') return 'नमस्ते! मैं आपके कॉलेज से जुड़े सवालों में कैसे मदद कर सकता हूँ?';
+  return 'Hello! How can I help you with your college today?';
+}
+
 export function formatCurrentTimeAnswer(timeZone, now = new Date()) {
   const formattedTime = new Intl.DateTimeFormat('en-US', {
     timeZone,

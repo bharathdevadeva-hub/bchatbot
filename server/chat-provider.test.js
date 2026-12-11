@@ -4,6 +4,7 @@ import {
   formatCurrentTimeAnswer,
   getChatCompletionOptions,
   getChatProviderConfig,
+  getCasualGreetingAnswer,
   isCurrentTimeQuestion,
   normalizeChatHistory,
   parseChatCompletionContent,
@@ -74,6 +75,12 @@ test('recognizes direct current-time questions', () => {
   assert.equal(isCurrentTimeQuestion("What's the current time?"), true);
   assert.equal(isCurrentTimeQuestion('What is time management?'), false);
   assert.equal(isCurrentTimeQuestion('How much time is left in the semester?'), false);
+});
+
+test('answers standalone greetings without requiring an AI provider', () => {
+  assert.equal(getCasualGreetingAnswer(' Hlo! ', 'English'), 'Hello! How can I help you with your college today?');
+  assert.equal(getCasualGreetingAnswer('hi', 'Telugu'), 'నమస్కారం! మీ కళాశాల గురించి ఎలా సహాయం చేయగలను?');
+  assert.equal(getCasualGreetingAnswer('hi, how do I apply?', 'English'), null);
 });
 
 test('formats current time in the requested timezone', () => {

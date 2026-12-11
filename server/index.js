@@ -26,6 +26,7 @@ import {
   formatCurrentTimeAnswer,
   getChatCompletionOptions,
   getChatProviderConfig,
+  getCasualGreetingAnswer,
   isCurrentTimeQuestion,
   normalizeChatHistory,
   parseChatCompletionContent,
@@ -663,6 +664,17 @@ app.post('/api/ai/chat', requireAuth, async (req, res) => {
       if (error instanceof RangeError) return res.status(400).json({ message: 'A valid time zone is required.' });
       throw error;
     }
+  }
+
+  const greetingAnswer = getCasualGreetingAnswer(question, language);
+  if (greetingAnswer) {
+    return res.json({
+      answer: greetingAnswer,
+      confidence: 'High',
+      sources: [],
+      source_details: [],
+      related_questions: [],
+    });
   }
 
   const chatProvider = getChatProviderConfig();
